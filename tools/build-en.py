@@ -29,7 +29,7 @@ EN = {
     'site_name': 'Datou FM 大头会',
     'rss_title': 'Datou FM Podcast RSS',
     # the two one-line definitions, Mandarin first — identical on both pages
-    'series_description': ('《大头会》（datou.fm）是一档中文圆桌播客，由三位相识二十年的朋友主持，聊 AI 时代的公司与人。 '
+    'series_description': ('《大头会》（datou.fm）是一档中文圆桌播客，由三位相识二十年的朋友主持，与牛津、剑桥校友一起聊 AI 时代的公司与人。 '
                            'Datou FM (大头会) is a Mandarin-language roundtable podcast about the companies and people of the AI era, hosted by three friends in three cities.'),
 }
 # static landmark labels: Chinese in index.html, swapped here from the DATOU string table
