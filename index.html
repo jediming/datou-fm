@@ -6,17 +6,16 @@
 <script>
   /* landing on /: a reader who chose English before gets it before first paint.
      /en/ and / stay explicit; nothing is detected from the browser here. */
-  (function () { try { if (!/^\/en(\/|$)/.test(location.pathname) && localStorage.getItem('datou-lang') === 'en') document.documentElement.lang = 'en'; } catch (e) {} })();
+  (function () { try { localStorage.removeItem('datou-lang'); } catch (e) {} })();  /* English paused 2026-12-09: a remembered English choice is cleared, not applied */
 </script>
-<title>大头会 Datou FM｜一场关于 AI 时代的长谈</title>
+<title>大头会 Datou FM｜牛剑校友的 AI 时代圆桌</title>
 <meta name="description" content="《大头会》（datou.fm）是一档中文播客：三个朋友，三座城市，一场关于 AI 时代的长谈。从 OpenAI、特斯拉、SpaceX 聊到古希腊与 AlphaFold。" />
 <link rel="canonical" href="https://datou.fm/" />
 <link rel="alternate" hreflang="zh-Hans" href="https://datou.fm/" />
-<link rel="alternate" hreflang="en" href="https://datou.fm/en/" />
 <link rel="alternate" hreflang="x-default" href="https://datou.fm/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="大头会 Datou FM" />
-<meta property="og:title" content="大头会 Datou FM｜一场关于 AI 时代的长谈" />
+<meta property="og:title" content="大头会 Datou FM｜牛剑校友的 AI 时代圆桌" />
 <meta property="og:description" content="三个朋友，三座城市。聊了十多年的那场对话，现在打开了麦克风。" />
 <meta property="og:url" content="https://datou.fm/" />
 <meta property="og:image" content="https://datou.fm/assets/og-card-v2.png" />
@@ -26,7 +25,7 @@
 <meta property="og:locale" content="zh_CN" />
 <meta property="og:locale:alternate" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="大头会 Datou FM｜一场关于 AI 时代的长谈" />
+<meta name="twitter:title" content="大头会 Datou FM｜牛剑校友的 AI 时代圆桌" />
 <meta name="twitter:description" content="三个朋友，三座城市。聊了十多年的那场对话，现在打开了麦克风。" />
 <meta name="twitter:image" content="https://datou.fm/assets/og-card-v2.png" />
 <link rel="alternate" type="application/rss+xml" title="大头会 Podcast RSS" href="https://feeds.transistor.fm/bdbaec62-2fb8-4ace-b30a-913590c65b24" />
@@ -46,7 +45,7 @@
       "name": "大头会",
       "alternateName": ["Datou FM", "datou.fm"],
       "url": "https://datou.fm/",
-      "description": "《大头会》（datou.fm）是一档中文圆桌播客，由三位相识二十年的朋友主持，聊 AI 时代的公司与人。 Datou FM (大头会) is a Mandarin-language roundtable podcast about the companies and people of the AI era, hosted by three friends in three cities.",
+      "description": "《大头会》（datou.fm）是一档中文圆桌播客，由三位相识二十年的朋友主持，与牛津、剑桥校友一起聊 AI 时代的公司与人。 Datou FM (大头会) is a Mandarin-language roundtable podcast about the companies and people of the AI era, hosted by three friends in three cities.",
       "inLanguage": "zh-CN",
       "genre": ["Technology", "Business", "Investing"],
       "webFeed": "https://feeds.transistor.fm/bdbaec62-2fb8-4ace-b30a-913590c65b24",
@@ -269,6 +268,17 @@
     color: var(--oxford);
     opacity: 0.85;
   }
+  .hero-text .subtitle {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 400;                 /* regular, not bold */
+    font-size: clamp(15px, 2.1vw, 24px);
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: var(--oxford);
+    opacity: 0.85;                    /* the tone the old lead line had */
+    margin: 0 0 12px;
+  }
+  .hero-text .subtitle span { display: inline-block; }   /* a wrap can only fall after 「三座城市，」 */
   .hero-text .kicker {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
@@ -1218,6 +1228,8 @@
     .audio-dock, .view--snap, .episode .thumb img, #view-read .book .cover, .toggle-intro::after, .episode .toggle-desc::after { transition: none; }
     .episode:hover .thumb img { transform: none; }
   }
+  /* English paused (2026-12-09): no language switch, no "Read in English" hint. Delete this rule to bring them back. */
+  nav.lang, footer.site a[data-lang], .lang-hint { display: none !important; }
 </style>
 </head>
 <body>
@@ -1251,17 +1263,19 @@
 <main id="view-podcast" class="view">
   <section class="hero">
     <div class="hero-text">
-      <h1><span class="zh"><span class="lead">三个朋友，三座城市</span>一场关于 AI 时代的长谈</span><span class="en" lang="en" data-nosnippet><span class="lead">Three Friends, Three Cities</span>One Long Conversation About the Age of Intelligence</span></h1>
+      <h1><span class="zh">牛剑校友的 AI 时代圆桌</span><span class="en" lang="en" data-nosnippet><span class="lead">Three Friends, Three Cities</span>One Long Conversation About the Age of Intelligence</span></h1>
+      <div class="subtitle zh"><span>三个朋友，三座城市，</span><span>一场关于 AI 时代的长谈</span></div>
       <div class="kicker zh" lang="en">three friends · three cities · one long conversation</div>
 
       <p class="zh">我们是三位牛津 MBA 同窗，相识相交二十载。十多年前，我们的秉烛长谈从科技开始，慢慢延伸到商业、投资、管理，以及这个时代正在发生的深层变化。</p>
       <p class="en" lang="en"><span data-nosnippet>We are three Oxford MBA classmates who have been friends for twenty years. A decade ago, when all three of us were living in Shanghai, we began the kind of conversation we are still having today. We talked over breakfast. We talked late into the night. We talked technology. We talked business. We talked about the future. The conversations would go on and on until those “big brain” moments arrived, leaving all three of us entertained, educated, and enlightened. That is why we have called ourselves <span lang="zh-CN">大头</span> (dàtóu) ever since: “big brains” in meaning, “big heads” in literal translation. (And yes, we are fans of Nelson “Big Head” Bighetti of HBO’s Silicon Valley.)</span></p>
 
-      <p class="zh">播客<strong>《大头会》</strong>，就是我们聊了十多年的那场对话——现在打开了麦克风。</p>
+      <p class="zh">“大头”二字，源于当年天马行空地畅想脑机与智能世界时的一句玩笑。而播客<strong>《大头会》</strong>，则是我们聊了十多年的那场对话，现在打开了麦克风。</p>
       <p class="en" lang="en"><span data-nosnippet>Our podcast, <strong>datou.fm (<span lang="zh-CN">大头会</span>)</strong>, is a continuation of that very same dialogue and spirit, a decade on.<span class="intro-more-text" id="introMoreText" hidden> The only difference is that the microphones are now switched on, and the three of us are broadcasting from three different cities.</span></span></p>
 
+      <p class="zh">从牛津情谊出发，这场对话如今已成长为一张更加开阔的圆桌：三位主播，三座城市，常邀一位牛剑校友入座。我们围绕一家公司、一位人物，或一个关乎未来的关键问题展开长谈，聊 AI 时代的人与公司，以及他们正在经历和推动的变化。</p>
+
       <div class="intro-more" id="introMore" hidden>
-      <p class="zh">每期节目都是一场长谈式圆桌对话：三位主播，三座城市，围绕一家公司、一位人物，或一个关乎未来的关键问题展开。我们以牛津校友情谊为起点，聊 AI 时代的人与公司，以及他们正在经历和推动的变化。</p>
       <p class="en" lang="en"><span data-nosnippet>Each episode is a long-form roundtable on one company, one person, or one issue in and around AI, from OpenAI and Tesla to SpaceX and AlphaFold. Rooted in the fellowship of our Oxford alumni network, we discuss the people and companies of the Age of Intelligence, exploring both the changes they are navigating and the future they are shaping.</span></p>
 
       <p class="zh">我们三人合计有近六十年在投资、科技和亚洲市场一线打拼的经验。每期节目，我们各自从不同的视角做功课，但核心问题始终如一：</p>
@@ -1277,7 +1291,7 @@
       </div>
       <button type="button" class="toggle-intro" aria-expanded="false" aria-controls="introMore introMoreText"><span class="zh">展开全文</span><span class="en" lang="en" data-nosnippet>Read more</span></button>
 
-      <p class="about-line zh">《大头会》（datou.fm）是一档中文圆桌播客，由三位相识二十年的朋友主持，聊 AI 时代的公司与人。</p>
+      <p class="about-line zh">《大头会》（datou.fm）是一档中文圆桌播客，由三位相识二十年的朋友主持，与牛津、剑桥校友一起聊 AI 时代的公司与人。</p>
       <p class="about-line en" lang="en"><span data-nosnippet>Datou FM (大头会) is a Mandarin-language roundtable podcast about the companies and people of the AI era, hosted by three friends in three cities.</span></p>
     </div>
 
@@ -1965,7 +1979,7 @@
     };
     const titles = {
       zh: {
-        podcast: '大头会 Datou FM｜一场关于 AI 时代的长谈',
+        podcast: '大头会 Datou FM｜牛剑校友的 AI 时代圆桌',
         read: '读书 · 大头会 Datou FM',
         events: '活动 · 大头会 Datou FM'
       },
