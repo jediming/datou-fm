@@ -1,0 +1,5 @@
+# English page paused on 2026-12-09: /en/ goes to the Chinese homepage.
+# 302 is temporary, so browsers do not cache it. Delete these lines to bring English back.
+/en    /  302
+/en/   /  302
+/en/*  /  302

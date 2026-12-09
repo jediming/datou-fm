@@ -6,13 +6,12 @@
 <script>
   /* landing on /: a reader who chose English before gets it before first paint.
      /en/ and / stay explicit; nothing is detected from the browser here. */
-  (function () { try { if (!/^\/en(\/|$)/.test(location.pathname) && localStorage.getItem('datou-lang') === 'en') document.documentElement.lang = 'en'; } catch (e) {} })();
+  (function () { try { localStorage.removeItem('datou-lang'); } catch (e) {} })();  /* English paused 2026-12-09: a remembered English choice is cleared, not applied */
 </script>
 <title>大头会 Datou FM｜一场关于 AI 时代的长谈</title>
 <meta name="description" content="《大头会》（datou.fm）是一档中文播客：三个朋友，三座城市，一场关于 AI 时代的长谈。从 OpenAI、特斯拉、SpaceX 聊到古希腊与 AlphaFold。" />
 <link rel="canonical" href="https://datou.fm/" />
 <link rel="alternate" hreflang="zh-Hans" href="https://datou.fm/" />
-<link rel="alternate" hreflang="en" href="https://datou.fm/en/" />
 <link rel="alternate" hreflang="x-default" href="https://datou.fm/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="大头会 Datou FM" />
@@ -1218,6 +1217,8 @@
     .audio-dock, .view--snap, .episode .thumb img, #view-read .book .cover, .toggle-intro::after, .episode .toggle-desc::after { transition: none; }
     .episode:hover .thumb img { transform: none; }
   }
+  /* English paused (2026-12-09): no language switch, no "Read in English" hint. Delete this rule to bring them back. */
+  nav.lang, footer.site a[data-lang], .lang-hint { display: none !important; }
 </style>
 </head>
 <body>
