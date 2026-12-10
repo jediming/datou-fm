@@ -304,6 +304,14 @@
     font-size: clamp(15px, 1.2vw, 16px);
     line-height: 1.75;
   }
+  /* Chinese intro: full lines, flush at both edges, as Chinese is set in print.
+     (`pretty` stays for the English copy: Safari applies it to the whole paragraph,
+     which left every Chinese line several characters short of the edge.) */
+  .hero-text p.zh { text-wrap: wrap; text-align: justify; }
+  /* an opening quote or bracket that starts a paragraph is set half-width (OpenType halt),
+     so its mark lines up with the left edge instead of looking indented */
+  .hero-text p.zh::first-letter { font-feature-settings: "halt"; }
+  .hero-text .keep-together { white-space: nowrap; }   /* set by the script: no lone last character */
   .hero-text p strong {
     font-weight: 600;
     color: var(--oxford);
@@ -1966,6 +1974,20 @@
         if (!open) introBtn.scrollIntoView({ block: 'nearest' });
       });
     }
+
+    // Chinese intro: no paragraph ends on a lone character. Its last two Han characters and the
+    // punctuation after them stay on one line (.keep-together is white-space: nowrap).
+    const hanTail = /[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]{2}[^\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFFA-Za-z0-9]*$/;
+    document.querySelectorAll('.hero-text p.zh').forEach(function (p) {
+      const last = p.lastChild;
+      const m = last && last.nodeType === Node.TEXT_NODE ? hanTail.exec(last.data) : null;
+      if (!m) return;
+      const tail = document.createElement('span');
+      tail.className = 'keep-together';
+      tail.textContent = m[0];
+      last.data = last.data.slice(0, m.index);
+      p.appendChild(tail);
+    });
 
     // language switch: re-label everything the player writes itself
     document.addEventListener('datou:langchange', function () {
